@@ -115,6 +115,35 @@ subhan@ACC-AHMED-MI:~/assignment/linux$
 ![Part 2 Task 4](screenshots/p2t4.png)
 
 ## Part 2, Task 5
+Commands:
+```
+clear
+whoami
+groups
+sudo apt update
+
+cd ~/devops-assignment-1
+git add .
+git commit -m "Part 2: Linux command line answers and screenshots"
+```
+
+Output:
+```
+subhan
+subhan adm cdrom sudo dip plugdev users
+[sudo: authenticate] Password:
+Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Hit:4 http://security.ubuntu.com/ubuntu resolute-security InRelease
+174 packages can be upgraded. Run 'apt list --upgradable' to see them.
+subhan@ACC-AHMED-MI:~/assignment/linux$ cd ~/devops-assignment-1
+git add .
+git commit -m "Part 2: Linux command line answers and screenshots"
+[main 01cde69] Part 2: Linux command line answers and screenshots
+ 2 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 screenshots/p2t4.png
+```
 
 ## Part 3, Task 1
 
@@ -163,26 +192,207 @@ Explanation:
 
 ## Part 3, Task 3
 
+Commands:
+```
+clear
+cd ~/devops-assignment-1
+echo "This repository contains my DevOps Assignment 1." >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update README with assignment description"
+
+
+```
+
+Output:
+```
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+        modified:   answers.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   README.md
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   answers.md
+
+[main 20e4e9b] Update README with assignment description
+ 1 file changed, 1 insertion(+)
+```
+
 ## Part 3, Task 4
+
+Commands:
+```
+clear
+git remote add origin git@github.com:muhammadsubhan12345/devops-assignment-2.git
+git push -u origin main
+git remote -v
+git log --oneline
+
+```
+
+Output:
+```
+[1]-  Done                       sleep 600  (wd: ~/assignment/linux)
+(wd now: ~/devops-assignment-1)
+[2]+  Done                       sleep 600  (wd: ~/assignment/linux)
+(wd now: ~/devops-assignment-1)
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (16/16), done.
+Writing objects: 100% (20/20), 77.39 KiB | 15.48 MiB/s, done.
+Total 20 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (5/5), done.
+To github.com:muhammadsubhan12345/devops-assignment-2.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+origin  git@github.com:muhammadsubhan12345/devops-assignment-2.git (fetch)
+origin  git@github.com:muhammadsubhan12345/devops-assignment-2.git (push)
+20e4e9b (HEAD -> main, origin/main) Update README with assignment description
+01cde69 Part 2: Linux command line answers and screenshots
+c20ea4c Fix answers.md header and Part 1, Part 3 notes
+f272cd3 Add answers.md skeleton and Part 3 tasks 1-2 notes
+73a0301 Initial commit: add README, answers.md and .gitignore
+```
 
 ## Part 4, Task 1
 
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
+
 ## Part 4, Task 2
+
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
 
 ## Part 4, Task 3
 
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
+
 ## Part 4, Task 4
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
 
 ## Part 5, Task 1
 
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
+
 ## Part 5, Task 2
+
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
 
 ## Part 5, Task 3
 
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
+
 ## Part 6, Task 1
+
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
 
 ## Part 6, Task 2
 
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
+
 ## Part 6, Task 3
 
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
+
 ## Part 6, Task 4
+
+Commands:
+```
+
+```
+
+Output:
+```
+
+```
