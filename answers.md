@@ -313,25 +313,83 @@ Deleted branch add-notes (was d7f5c9a).
 
 Commands:
 ```
+clear
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Add greeting.txt"
+git switch -c branch-a
+echo "Hello from A" > greeting.txt
+git commit -am "Change greeting to A"
+git switch main
+git switch -c branch-b
+echo "Hello from B" > greeting.txt
+git commit -am "Change greeting to B"
+git switch main
+git merge branch-a
+git merge branch-b
+cat greeting.txt
 
+git add greeting.txt
+git commit -m "Resolve merge conflict: keep both greetings"
+cat greeting.txt
+git push
 ```
 
 Output:
 ```
+[main 066dd72] Add greeting.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+Switched to a new branch 'branch-a'
+[branch-a ddb65e7] Change greeting to A
+ 2 files changed, 34 insertions(+), 3 deletions(-)
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+Switched to a new branch 'branch-b'
+[branch-b dacb8d6] Change greeting to B
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+Updating 066dd72..ddb65e7
+Fast-forward
+ answers.md   | 35 +++++++++++++++++++++++++++++++++--
+ greeting.txt |  2 +-
+ 2 files changed, 34 insertions(+), 3 deletions(-)
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
 
+subhan@ACC-AHMED-MI:~/devops-assignment-1$ git add greeting.txt
+git commit -m "Resolve merge conflict: keep both greetings"
+cat greeting.txt
+git push
+[main 8823c70] Resolve merge conflict: keep both greetings
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+Enumerating objects: 21, done.
+Counting objects: 100% (21/21), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (15/15), done.
+Writing objects: 100% (19/19), 2.10 KiB | 716.00 KiB/s, done.
+Total 19 (delta 7), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (7/7), completed with 1 local object.
+To github.com:muhammadsubhan12345/devops-assignment-2.git
+   92fcf70..8823c70  main -> main
 ```
 
 ## Part 4, Task 3
 
-Commands:
-```
-
-```
-
-Output:
-```
-
-```
+Partner task (Didn't complete)
 
 ## Part 4, Task 4
 Commands:
