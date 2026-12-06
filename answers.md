@@ -63,8 +63,56 @@ Explanation:
 I used 640 for report.txt: the owner can read and write, the group can only read, and others have no access. I used 754 for run.sh: the owner can read, write and execute, the group can read and execute, and others can only read.
 
 ## Part 2, Task 3
-
+Commands:
+```
+clear
+cd ~/assignment/linux
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep ERROR server.log | wc -l
+grep WARN server.log | wc -l
+grep ERROR server.log | grep disk
+```
+Output:
+```
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+```
 ## Part 2, Task 4
+Commands: 
+```
+clear
+sleep 600 &
+ps aux | grep "sleep 600"
+
+kill YOUR_PID
+sleep 600 &
+ps aux | grep "sleep 600"
+kill -9 YOUR_NEW_PID
+```
+
+Output:
+```
+[1] 3277
+subhan      3277  0.0  0.2  16112  7964 pts/0    S    01:41   0:00 sleep 600
+subhan      3284  0.0  0.0   4260  2452 pts/0    S+   01:41   0:00 grep --color=auto sleep 600
+subhan@ACC-AHMED-MI:~/assignment/linux$ kill 600
+sleep 600 &
+ps aux | grep "sleep 600"
+kill -9 561
+-bash: kill: (600) - No such process
+[2] 3313
+subhan      3277  0.0  0.2  16112  7964 pts/0    S    01:41   0:00 sleep 600
+subhan      3313  0.0  0.1  16112  7788 pts/0    S    01:42   0:00 sleep 600
+subhan      3320  0.0  0.0   4260  2460 pts/0    S+   01:42   0:00 grep --color=auto sleep 600
+-bash: kill: (561) - No such process
+subhan@ACC-AHMED-MI:~/assignment/linux$
+
+```
+
+![Part 2 Task 4](screenshots/p2t4.png)
 
 ## Part 2, Task 5
 
