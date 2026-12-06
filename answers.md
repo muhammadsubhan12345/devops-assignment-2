@@ -394,12 +394,29 @@ Partner task (Didn't complete)
 ## Part 4, Task 4
 Commands:
 ```
-
+cd ~/devops-assignment-1
+echo "Part 6 covers bash scripts and cron." >> README.md
+git commit -am "Add Part 6 notes. Closes #1"
+git push
 ```
 
 Output:
 ```
-
+subhan@ACC-AHMED-MI:~/devops-assignment-1$ cd ~/devops-assignment-1
+echo "Part 6 covers bash scripts and cron." >> README.md
+git commit -am "Add Part 6 notes. Closes #1"
+git push
+[main 4350b60] Add Part 6 notes. Closes #1
+ 2 files changed, 69 insertions(+), 10 deletions(-)
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 1.16 KiB | 591.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To github.com:muhammadsubhan12345/devops-assignment-2.git
+   8823c70..4350b60  main -> main
 ```
 
 ## Part 5, Task 1
