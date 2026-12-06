@@ -617,46 +617,150 @@ cat: /home/subhan/.ssh/authorized_key: No such file or directory
 
 Commands:
 ```
+cd ~/devops-assignment-1
+cat > scripts/sys_report.sh << 'EOF'
+#!/bin/bash
+HOST=$(hostname)
+TODAY=$(date +%Y-%m-%d)
+echo "Hostname: $HOST"
+echo "Date: $TODAY"
+echo "User: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+EOF
 
+cat > scripts/backup_linux.sh << 'EOF'
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+DEST="$HOME/assignment/backups"
+STAMP=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SRC" ]; then
+    echo "Error: source folder $SRC does not exist" >&2
+    exit 1
+fi
+
+mkdir -p "$DEST"
+tar -czf "$DEST/linux-$STAMP.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $DEST/linux-$STAMP.tar.gz"
+EOF
+
+cat > scripts/site_check.sh << 'EOF'
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+if [ "$CODE" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL $CODE"
+    exit 1
+fi
+EOF
+chmod +x scripts/*.sh
+ls -l scripts
 ```
 
-Output:
+Command 2:
+```
+clear
+cat scripts/sys_report.sh
+./scripts/sys_report.sh
 ```
 
+Output for command 1:
 ```
+total 12
+-rwxrwxr-x 1 subhan subhan 330 Dec  7 02:23 backup_linux.sh
+-rwxrwxr-x 1 subhan subhan 160 Dec  7 02:23 site_check.sh
+-rwxrwxr-x 1 subhan subhan 151 Dec  7 02:23 sys_report.sh
+```
+
+Output for command 2:
+```
+#!/bin/bash
+HOST=$(hostname)
+TODAY=$(date +%Y-%m-%d)
+echo "Hostname: $HOST"
+echo "Date: $TODAY"
+echo "User: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+Hostname: ACC-AHMED-MI
+Date: 2026-12-07
+User: subhan
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.6G  955G   1% /
+```
+
+![Part 6 Task 1](screenshots/p6t1.png)
+
 
 ## Part 6, Task 2
 
 Commands:
 ```
-
+clear
+cat scripts/backup_linux.sh
+./scripts/backup_linux.sh
+echo $?
+ls ~/assignment/backups
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+mv ~/assignment/linux ~/assignment/linux_old
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux_old ~/assignment/linux
 ```
 
 Output:
 ```
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+DEST="$HOME/assignment/backups"
+STAMP=$(date +%Y-%m-%d-%H%M)
 
+if [ ! -d "$SRC" ]; then
+    echo "Error: source folder $SRC does not exist" >&2
+    exit 1
+fi
+
+mkdir -p "$DEST"
+tar -czf "$DEST/linux-$STAMP.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $DEST/linux-$STAMP.tar.gz"
+Backup created: /home/subhan/assignment/backups/linux-2026-12-07-0230.tar.gz
+0
+linux-2026-12-07-0229.tar.gz  linux-2026-12-07-0230.tar.gz
 ```
+![Part 6 Task 2](screenshots/p6t2.png)
+
 
 ## Part 6, Task 3
 
 Commands:
 ```
-
+clear
+cat scripts/site_check.sh
+sudo systemctl start apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl stop apache2
+./scripts/site_check.sh
+echo $?
 ```
 
 Output:
 ```
-
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+if [ "$CODE" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL $CODE"
+    exit 1
+fi
+[sudo: authenticate] Password:
+OK
+0
+FAIL 000
+1
 ```
-
-## Part 6, Task 4
-
-Commands:
-```
-
-```
-
-Output:
-```
-
-```
+![Part 6 Task 3](screenshots/p6t3.png)
