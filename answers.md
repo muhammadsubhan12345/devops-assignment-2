@@ -8,10 +8,43 @@ My PR to partner: (link later)
 Partner's PR to me: (link later)
 
 ## Part 1
-Two problems and fixes. Use: (a) developers and operations are separate teams that blame each other (fix: shared ownership and collaboration, a DevOps culture), and (b) releases happen only every three months, so they are huge and risky (fix: automated CI/CD with small, frequent releases).
-Eight stages in order, each with one free tool from your slides. Suggestions, but use the ones from your slides: Plan (GitHub Issues), Code (Git), Build (Docker), Test (a test framework from class), Release (GitHub Releases), Deploy (Docker/Ansible), Operate (Linux/systemd), Monitor (Prometheus/Grafana).
-CALMS: one action for each. Culture (hold a blameless review after a failed demo), Automation (run tests automatically on every push), Lean (keep tasks small and limit work in progress), Measurement (track how often you merge and how often builds fail), Sharing (document steps in README and help teammates).
-(a) Deployment frequency and lead time for changes measure speed. Change failure rate and time to restore service measure stability. (b) An automated test that fails a push = Feedback. A blameless review after an outage = Continual learning. Releasing small changes daily = Flow.
+1. Problems in the current setup
+There are two main problems:
+
+Slow release process: Developers complete features every two weeks, but operations deploys only once every three months. This creates delays and makes it difficult to deliver new features quickly. DevOps solves this through Continuous Integration and Continuous Delivery (CI/CD), allowing smaller and more frequent releases.
+Blaming and poor communication: Developers and operations blame each other when a release fails. This creates conflict instead of solving problems. DevOps encourages collaboration, shared responsibility, and a blameless culture so both teams work together to prevent and fix issues.
+
+2. Eight stages of the DevOps lifecycle
+Plan – Jira (planning and tracking tasks).
+Code – Git (version control).
+Build – Maven (building applications).
+Test – Selenium (automated testing).
+Release – GitHub Releases (managing releases).
+Deploy – Docker (deploying applications in containers).
+Operate – Kubernetes (managing applications).
+Monitor – Prometheus (monitoring application performance).
+
+3. Five CALMS pillars
+Culture: Team members communicate regularly and help each other instead of blaming one another.
+Automation: Use automated tests and CI/CD pipelines to reduce manual work.
+Lean: Break large tasks into smaller tasks and deliver them regularly.
+Measurement: Track build success, deployment frequency, and application performance.
+Sharing: Share knowledge, code, and documentation with all team members.
+
+4. DORA metrics and Three Ways
+(a) Four DORA metrics
+Speed metrics:
+
+Deployment Frequency – How often the team releases changes.
+Lead Time for Changes – How long it takes for a code change to reach production.
+Stability metrics:
+
+Change Failure Rate – The percentage of deployments that cause problems.
+Time to Restore Service – How long it takes to recover after a failure.
+(b) Three Ways
+Flow: Releasing small changes every day instead of one large release every three months.
+Feedback: An automated test that fails a push within minutes.
+Continual Learning: Conducting a blameless review after an outage to learn from mistakes and prevent them in the future.
 
 ## Part 2, Task 1
 
@@ -421,39 +454,164 @@ To github.com:muhammadsubhan12345/devops-assignment-2.git
 
 ## Part 5, Task 1
 
-Commands:
+Commands (1a):
+```
+clear
+sudo apt install -y apache2
+systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+systemctl status apache2 --no-pager
+systemctl is-active apache2
 ```
 
+Commands (1b):
+```
+clear
+sudo systemctl start apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+sudo journalctl -u apache2 --since today --no-pager
 ```
 
-Output:
+Output 1(a):
+```
+[sudo: authenticate] Password:
+apache2 is already the newest version (2.4.66-2ubuntu2.9).
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 174
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-07 00:34:48 PKT; 1h 30min ago
+ Invocation: c707131950bf4364952c59722483d8e2
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 1667 (apache2)
+     Status: "Total requests: 0; Idle/Busy workers 100/0;Requests/sec: 0; Bytes served/sec:   0 B/sec"
+      Tasks: 55 (limit: 4558)
+     Memory: 5.5M (peak: 6.1M)
+        CPU: 648ms
+     CGroup: /system.slice/apache2.service
+             ├─1667 /usr/sbin/apache2 -k start -DFOREGROUND
+             ├─1683 /usr/sbin/apache2 -k start -DFOREGROUND
+             └─1684 /usr/sbin/apache2 -k start -DFOREGROUND
+
+Dec 07 00:34:48 ACC-AHMED-MI systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 00:34:48 ACC-AHMED-MI systemd[1]: Started apache2.service - The Apache HTTP Server.
+○ apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: inactive (dead) since Mon 2026-12-07 02:04:58 PKT; 33ms ago
+   Duration: 1h 30min 9.547s
+ Invocation: c707131950bf4364952c59722483d8e2
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 1667 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+    Process: 4296 ExecStop=/usr/sbin/apachectl graceful-stop (code=exited, status=0/SUCCESS)
+   Main PID: 1667 (code=exited, status=0/SUCCESS)
+     Status: "Total requests: 0; Idle/Busy workers 100/0;Requests/sec: 0; Bytes served/sec:   0 B/sec"
+   Mem peak: 10.2M
+        CPU: 792ms
+
+Dec 07 00:34:48 ACC-AHMED-MI systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 00:34:48 ACC-AHMED-MI systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 07 02:04:57 ACC-AHMED-MI systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 07 02:04:58 ACC-AHMED-MI systemd[1]: apache2.service: Deactivated successfully.
+Dec 07 02:04:58 ACC-AHMED-MI systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+inactive
 ```
 
+![Part 5 Task 1a](screenshots/p5t1a.png)
+
+Output 1(b):
 ```
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+enabled
+Dec 07 00:34:48 ACC-AHMED-MI systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 00:34:48 ACC-AHMED-MI systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 07 02:04:57 ACC-AHMED-MI systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 07 02:04:58 ACC-AHMED-MI systemd[1]: apache2.service: Deactivated successfully.
+Dec 07 02:04:58 ACC-AHMED-MI systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 07 02:08:15 ACC-AHMED-MI systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 02:08:15 ACC-AHMED-MI systemd[1]: Started apache2.service - The Apache HTTP Server.
+```
+![Part 5 Task 1b](screenshots/p5t1b.png)
 
 ## Part 5, Task 2
 
 Commands:
 ```
-
+clear
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
 ```
 
 Output:
 ```
-
+staging
+staging
+subhan@ACC-AHMED-MI:~/devops-assignment-1$
 ```
+![Part 5 Task 2](screenshots/p5t2a.png)
+
 
 ## Part 5, Task 3
 
 Commands:
 ```
+clear
+sudo systemctl enable --now ssh
+hostname -I
+ssh-keygen -t ed25519 -f ~/.ssh/id_lab
+ssh-copy-id -i ~/.ssh/id_lab.pub subhan@localhost
+ssh -i ~/.ssh/id_lab subhan@localhost
 
+echo "hello" > ~/assignment/hello-from-subhan.txt
+scp -i ~/.ssh/id_lab ~/assignment/hello-from-subhan.txt subhan@localhost:~
+ls ~/hello-from-subhan.txt
+cat ~/.ssh/authorized_keys
 ```
 
 Output:
 ```
+Synchronizing state of ssh.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable ssh
+Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+172.19.67.212
+Generating public/private ed25519 key pair.
+Enter passphrase for "/home/subhan/.ssh/id_lab" (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/subhan/.ssh/id_lab
+Your public key has been saved in /home/subhan/.ssh/id_lab.pub
+The key fingerprint is:
+SHA256:b5VL8mtZOHBx1ez2jWMnYO2yDF5xPQJ1wQntPotljfc subhan@ACC-AHMED-MI
+The key's randomart image is:
++--[ED25519 256]--+
+|            .o+==|
+|           .. o+o|
+|            .+.o |
+|          . =ooo+|
+|        S .++*o+=|
+|         ..==.O=*|
+|         .o+oB+=+|
+|         .. =o .E|
+|           ..    |
++----[SHA256]-----+
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/subhan/.ssh/id_lab.pub"
+The authenticity of host 'localhost (127.0.0.1)' can't be established.
+ED25519 key fingerprint is: SHA256:9chmmm1j7MMEEEggTJeTrf59JN2yUfigwiC37SFO9bw
+This key is not known by any other names.
 
+
+subhan@ACC-AHMED-MI:~$ echo "hello" > ~/assignment/hello-from-subhan.txt
+scp -i ~/.ssh/id_lab ~/assignment/hello-from-subhan.txt subhan@localhost:~
+ls ~/hello-from-subhan.txt
+cat ~/.ssh/authorized_key
+hello-from-subhan.txt                                                                                                     100%    6    16.1KB/s   00:00
+/home/subhan/hello-from-subhan.txt
+cat: /home/subhan/.ssh/authorized_key: No such file or directory
 ```
+![Part 5 Task 3](screenshots/p5t3.png)
+
 
 ## Part 6, Task 1
 
