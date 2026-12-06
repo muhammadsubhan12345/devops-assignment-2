@@ -270,12 +270,43 @@ f272cd3 Add answers.md skeleton and Part 3 tasks 1-2 notes
 
 Commands:
 ```
-
+clear
+git switch -c add-notes
+echo "# Notes" > notes.md
+git add notes.md
+git commit -m "Add notes.md"
+echo "Branches keep new work separate from main." >> notes.md
+git commit -am "Update notes.md"
+git switch main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
 ```
 
 Output:
 ```
-
+Switched to a new branch 'add-notes'
+[add-notes e6294d6] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+[add-notes d7f5c9a] Update notes.md
+ 1 file changed, 1 insertion(+)
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Updating 92fcf70..d7f5c9a
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+Deleted branch add-notes (was d7f5c9a).
+* d7f5c9a (HEAD -> main) Update notes.md
+* e6294d6 Add notes.md
+* 92fcf70 (origin/main) Part 3: Git and GitHub answers
+* 20e4e9b Update README with assignment description
+* 01cde69 Part 2: Linux command line answers and screenshots
+* c20ea4c Fix answers.md header and Part 1, Part 3 notes
+* f272cd3 Add answers.md skeleton and Part 3 tasks 1-2 notes
+* 73a0301 Initial commit: add README, answers.md and .gitignore
 ```
 
 ## Part 4, Task 2
